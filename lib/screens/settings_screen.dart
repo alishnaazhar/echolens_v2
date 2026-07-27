@@ -66,7 +66,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.arrow_back, color: Colors.white, size: 20),
@@ -96,7 +96,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFF0F0F2D), // Deep dark purple tint to match your screenshot
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Row(
         children: [
@@ -121,7 +121,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       decoration: BoxDecoration(
         color: const Color(0xFF0F0F2D),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
       ),
       child: Row(
         children: [
@@ -133,8 +133,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
           CupertinoSwitch(
             value: value,
             onChanged: onChanged,
-            activeColor: AppColors.primaryPurple,
-            trackColor: Colors.white10,
+            activeTrackColor: AppColors.primaryPurple,
+            inactiveTrackColor: Colors.white10,
           ),
         ],
       ),
@@ -173,8 +173,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   decoration: isActive ? BoxDecoration(
                     borderRadius: BorderRadius.circular(10),
                     gradient: LinearGradient(colors: [
-                      AppColors.primaryBlue.withOpacity(0.25),
-                      AppColors.primaryPurple.withOpacity(0.15),
+                      AppColors.primaryBlue.withValues(alpha: 0.25),
+                      AppColors.primaryPurple.withValues(alpha: 0.15),
                     ]),
                   ) : null,
                   child: Icon(

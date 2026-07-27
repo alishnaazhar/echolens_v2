@@ -63,8 +63,8 @@ class _ReadDocumentScreenState extends State<ReadDocumentScreen>
   void _navigateTo(Widget screen) {
     Navigator.of(context).push(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => screen,
-        transitionsBuilder: (_, animation, __, child) {
+        pageBuilder: (_, _, _) => screen,
+        transitionsBuilder: (_, animation, _, child) {
           return SlideTransition(
             position: Tween<Offset>(
               begin: const Offset(1.0, 0.0),
@@ -122,7 +122,7 @@ class _ReadDocumentScreenState extends State<ReadDocumentScreen>
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.arrow_back, color: Colors.white, size: 20),
@@ -177,11 +177,11 @@ class _ReadDocumentScreenState extends State<ReadDocumentScreen>
             color: isHovered ? const Color(0xFF151529) : const Color(0xFF0A0A1A),
             borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: isHovered ? doc.iconColor.withOpacity(0.5) : Colors.white.withOpacity(0.05),
+              color: isHovered ? doc.iconColor.withValues(alpha: 0.5) : Colors.white.withValues(alpha: 0.05),
               width: isHovered ? 1.5 : 1,
             ),
             boxShadow: isHovered 
-              ? [BoxShadow(color: doc.iconColor.withOpacity(0.1), blurRadius: 10)] 
+              ? [BoxShadow(color: doc.iconColor.withValues(alpha: 0.1), blurRadius: 10)] 
               : [],
           ),
           child: Row(
@@ -202,7 +202,7 @@ class _ReadDocumentScreenState extends State<ReadDocumentScreen>
                   Text(
                     doc.subtitle,
                     style: TextStyle(
-                      color: Colors.white.withOpacity(0.5),
+                      color: Colors.white.withValues(alpha: 0.5),
                       fontSize: 12,
                     ),
                   ),
@@ -226,11 +226,11 @@ class _ReadDocumentScreenState extends State<ReadDocumentScreen>
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Colors.white.withOpacity(0.1),
-              Colors.black.withOpacity(0.5),
+              Colors.white.withValues(alpha: 0.1),
+              Colors.black.withValues(alpha: 0.5),
             ],
           ),
-          border: Border.all(color: Colors.white.withOpacity(0.1)),
+          border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         ),
         child: Row(
           children: [
@@ -250,7 +250,7 @@ class _ReadDocumentScreenState extends State<ReadDocumentScreen>
                 Text(
                   'SELECT FILE FROM DEVICE',
                   style: TextStyle(
-                    color: Colors.white.withOpacity(0.6),
+                    color: Colors.white.withValues(alpha: 0.6),
                     fontSize: 10,
                     fontWeight: FontWeight.w600,
                   ),
@@ -306,8 +306,8 @@ class _ReadDocumentScreenState extends State<ReadDocumentScreen>
                           borderRadius: BorderRadius.circular(10),
                           gradient: LinearGradient(
                             colors: [
-                              AppColors.primaryBlue.withOpacity(0.25),
-                              AppColors.primaryPurple.withOpacity(0.15),
+                              AppColors.primaryBlue.withValues(alpha: 0.25),
+                              AppColors.primaryPurple.withValues(alpha: 0.15),
                             ],
                           ),
                         )

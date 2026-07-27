@@ -52,8 +52,8 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
   void _navigateTo(Widget screen) {
     Navigator.of(context).push(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => screen,
-        transitionsBuilder: (_, animation, __, child) {
+        pageBuilder: (_, _, _) => screen,
+        transitionsBuilder: (_, animation, _, child) {
           return SlideTransition(
             position:
                 Tween<Offset>(
@@ -145,7 +145,7 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -183,8 +183,8 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryBlue.withOpacity(
-                    0.3 * _pulseController.value,
+                  color: AppColors.primaryBlue.withValues(
+                    alpha: 0.3 * _pulseController.value,
                   ),
                   blurRadius: 25,
                   spreadRadius: 12 * _pulseController.value,
@@ -274,8 +274,8 @@ class _AiAssistantScreenState extends State<AiAssistantScreen>
                           borderRadius: BorderRadius.circular(10),
                           gradient: LinearGradient(
                             colors: [
-                              AppColors.primaryBlue.withOpacity(0.25),
-                              AppColors.primaryPurple.withOpacity(0.15),
+                              AppColors.primaryBlue.withValues(alpha: 0.25),
+                              AppColors.primaryPurple.withValues(alpha: 0.15),
                             ],
                           ),
                         )
@@ -338,7 +338,7 @@ class VoiceWavePainter extends CustomPainter {
     ];
 
     for (int j = 0; j < 3; j++) {
-      paint.color = colors[j].withOpacity(0.4);
+      paint.color = colors[j].withValues(alpha: 0.4);
       var path = Path();
       path.moveTo(0, size.height / 2);
 

@@ -90,8 +90,8 @@ class _ImageUploadScreenState extends State<ImageUploadScreen>
   void _navigateTo(Widget screen) {
     Navigator.of(context).push(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => screen,
-        transitionsBuilder: (_, animation, __, child) {
+        pageBuilder: (_, _, _) => screen,
+        transitionsBuilder: (_, animation, _, child) {
           return SlideTransition(
             position:
                 Tween<Offset>(
@@ -223,7 +223,7 @@ class _ImageUploadScreenState extends State<ImageUploadScreen>
                   borderRadius: BorderRadius.circular(23),
                   gradient: RadialGradient(
                     colors: [
-                      AppColors.primaryBlue.withOpacity(0.06),
+                      AppColors.primaryBlue.withValues(alpha: 0.06),
                       Colors.transparent,
                     ],
                     radius: 0.8,
@@ -276,7 +276,7 @@ class _ImageUploadScreenState extends State<ImageUploadScreen>
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(23),
-                    color: Colors.white.withOpacity(0.12),
+                    color: Colors.white.withValues(alpha: 0.12),
                   ),
                 ),
               ),
@@ -338,12 +338,12 @@ class _ImageUploadScreenState extends State<ImageUploadScreen>
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.primaryBlue.withOpacity(0.5),
+                    color: AppColors.primaryBlue.withValues(alpha: 0.5),
                     blurRadius: 24,
                     spreadRadius: 2,
                   ),
                   BoxShadow(
-                    color: AppColors.primaryPurple.withOpacity(0.3),
+                    color: AppColors.primaryPurple.withValues(alpha: 0.3),
                     blurRadius: 40,
                     spreadRadius: 6,
                   ),
@@ -358,7 +358,7 @@ class _ImageUploadScreenState extends State<ImageUploadScreen>
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: Colors.white.withOpacity(0.3),
+                        color: Colors.white.withValues(alpha: 0.3),
                         width: 2,
                       ),
                     ),
@@ -440,7 +440,7 @@ class _ImageUploadScreenState extends State<ImageUploadScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
+                SizedBox(
                   width: 42,
                   height: 36,
                   child: Icon(item.icon, color: AppColors.textMuted, size: 22),
@@ -482,7 +482,7 @@ class _CornerBracketPainter extends CustomPainter {
       ..strokeCap = StrokeCap.round;
 
     final glowPaint = Paint()
-      ..color = color.withOpacity(0.3 * glowOpacity)
+      ..color = color.withValues(alpha: 0.3 * glowOpacity)
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth + 6
       ..strokeCap = StrokeCap.round
@@ -583,9 +583,9 @@ class _ScanLinePainter extends CustomPainter {
     final gradient = LinearGradient(
       colors: [
         Colors.transparent,
-        AppColors.primaryBlue.withOpacity(0.6),
-        AppColors.accentCyan.withOpacity(0.8),
-        AppColors.primaryBlue.withOpacity(0.6),
+        AppColors.primaryBlue.withValues(alpha: 0.6),
+        AppColors.accentCyan.withValues(alpha: 0.8),
+        AppColors.primaryBlue.withValues(alpha: 0.6),
         Colors.transparent,
       ],
       stops: const [0.0, 0.3, 0.5, 0.7, 1.0],
@@ -600,7 +600,7 @@ class _ScanLinePainter extends CustomPainter {
       ..shader = LinearGradient(
         begin: Alignment.topCenter,
         end: Alignment.bottomCenter,
-        colors: [AppColors.primaryBlue.withOpacity(0.15), Colors.transparent],
+        colors: [AppColors.primaryBlue.withValues(alpha: 0.15), Colors.transparent],
       ).createShader(Rect.fromLTWH(0, y, size.width, 30));
     canvas.drawRect(Rect.fromLTWH(0, y, size.width, 30), glowPaint);
   }

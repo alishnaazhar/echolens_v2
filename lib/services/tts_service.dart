@@ -53,18 +53,32 @@ class TTSService {
 
   /// Speaks [text] out loud. Stops whatever was being said before, so the
   /// most recent announcement is always the one the user hears.
-  Future<void> speak(String text) async {
-    if (text.trim().isEmpty) return;
+  // Future<void> speak(String text) async {
+  //   if (text.trim().isEmpty) return;
 
-    await _ensureInitialized();
+  //   await _ensureInitialized();
 
-    await _flutterTts.stop();
+  //   await _flutterTts.stop();
 
-    _isSpeaking = true;
+  //   _isSpeaking = true;
 
-    await _flutterTts.speak(text);
-  }
+  //   await _flutterTts.speak(text);
+  // }
+Future<void> speak(String text) async {
+  if (text.trim().isEmpty) return;
 
+  await _ensureInitialized();
+
+  // Stop any currently playing speech
+  await _flutterTts.stop();
+
+  // Small delay to make sure TTS engine is ready
+  await Future.delayed(const Duration(milliseconds: 150));
+
+  _isSpeaking = true;
+
+  await _flutterTts.speak(text);
+}
   /// Stops any speech currently in progress.
   Future<void> stop() async {
     _isSpeaking = false;

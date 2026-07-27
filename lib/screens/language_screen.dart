@@ -54,8 +54,8 @@ class _LanguageScreenState extends State<LanguageScreen>
   void _navigateTo(Widget screen) {
     Navigator.of(context).push(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => screen,
-        transitionsBuilder: (_, animation, __, child) {
+        pageBuilder: (_, _, _) => screen,
+        transitionsBuilder: (_, animation, _, child) {
           return SlideTransition(
             position:
                 Tween<Offset>(
@@ -159,7 +159,7 @@ class _LanguageScreenState extends State<LanguageScreen>
               ),
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryBlue.withOpacity(0.4),
+                  color: AppColors.primaryBlue.withValues(alpha: 0.4),
                   blurRadius: 12,
                 ),
               ],
@@ -198,7 +198,7 @@ class _LanguageScreenState extends State<LanguageScreen>
     return ListView.separated(
       padding: const EdgeInsets.symmetric(horizontal: 20),
       itemCount: _languages.length,
-      separatorBuilder: (_, __) => const SizedBox(height: 10),
+      separatorBuilder: (_, _) => const SizedBox(height: 10),
       itemBuilder: (context, index) {
         final lang = _languages[index];
         final isSelected = _selectedLanguage == lang.name;
@@ -218,12 +218,12 @@ class _LanguageScreenState extends State<LanguageScreen>
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
         decoration: BoxDecoration(
           color: isSelected
-              ? AppColors.primaryBlue.withOpacity(0.12)
+              ? AppColors.primaryBlue.withValues(alpha: 0.12)
               : AppColors.cardBg,
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isSelected
-                ? AppColors.primaryBlue.withOpacity(0.5)
+                ? AppColors.primaryBlue.withValues(alpha: 0.5)
                 : AppColors.cardBorder,
             width: isSelected ? 1.5 : 1,
           ),
@@ -360,7 +360,7 @@ class _LanguageScreenState extends State<LanguageScreen>
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
+                SizedBox(
                   width: 42,
                   height: 36,
                   child: Icon(item.icon, color: AppColors.textMuted, size: 22),

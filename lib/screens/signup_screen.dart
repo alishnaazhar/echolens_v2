@@ -116,7 +116,7 @@ class _SignupScreenState extends State<SignupScreen> with TickerProviderStateMix
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -139,7 +139,7 @@ class _SignupScreenState extends State<SignupScreen> with TickerProviderStateMix
         children: [
           CustomPaint(
             size: const Size(200, 80),
-            painter: _SignupWavePainter(color: AppColors.primaryPurple.withOpacity(0.5)),
+            painter: _SignupWavePainter(color: AppColors.primaryPurple.withValues(alpha: 0.5)),
           ),
           Container(
             width: 70,
@@ -148,7 +148,7 @@ class _SignupScreenState extends State<SignupScreen> with TickerProviderStateMix
               shape: BoxShape.circle,
               gradient: AppColors.micGradient,
               boxShadow: [
-                BoxShadow(color: AppColors.primaryBlue.withOpacity(0.4), blurRadius: 20)
+                BoxShadow(color: AppColors.primaryBlue.withValues(alpha: 0.4), blurRadius: 20)
               ],
             ),
             child: const Icon(Icons.remove_red_eye, color: Colors.white, size: 35),
@@ -258,9 +258,9 @@ class _SignupScreenState extends State<SignupScreen> with TickerProviderStateMix
         gradient: const LinearGradient(
           colors: [Color(0xFF1A1A1A), Color(0xFF000000)],
         ),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.3), blurRadius: 10, offset: const Offset(0, 4))
+          BoxShadow(color: Colors.black.withValues(alpha: 0.3), blurRadius: 10, offset: const Offset(0, 4))
         ],
       ),
       child: Material(
@@ -282,12 +282,12 @@ class _SignupScreenState extends State<SignupScreen> with TickerProviderStateMix
   Widget _buildDivider() {
     return Row(
       children: [
-        Expanded(child: Divider(color: Colors.white.withOpacity(0.1))),
+        Expanded(child: Divider(color: Colors.white.withValues(alpha: 0.1))),
         const Padding(
           padding: EdgeInsets.symmetric(horizontal: 16),
           child: Text('OR', style: TextStyle(color: AppColors.textMuted, fontSize: 12)),
         ),
-        Expanded(child: Divider(color: Colors.white.withOpacity(0.1))),
+        Expanded(child: Divider(color: Colors.white.withValues(alpha: 0.1))),
       ],
     );
   }

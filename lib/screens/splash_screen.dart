@@ -93,8 +93,8 @@ class _SplashScreenState extends State<SplashScreen>
         _fadeController.forward().then((_) {
           Navigator.of(context).pushReplacement(
             PageRouteBuilder(
-              pageBuilder: (_, __, ___) => const HomeScreen(),
-              transitionsBuilder: (_, animation, __, child) {
+              pageBuilder: (_, _, _) => const HomeScreen(),
+              transitionsBuilder: (_, animation, _, child) {
                 return FadeTransition(opacity: animation, child: child);
               },
               transitionDuration: const Duration(milliseconds: 80),
@@ -133,8 +133,8 @@ class _SplashScreenState extends State<SplashScreen>
                     center: const Alignment(0, -0.1),
                     radius: 1.2,
                     colors: [
-                      AppColors.primaryBlue.withOpacity(0.12),
-                      AppColors.primaryPurple.withOpacity(0.05),
+                      AppColors.primaryBlue.withValues(alpha: 0.12),
+                      AppColors.primaryPurple.withValues(alpha: 0.05),
                       Colors.transparent,
                     ],
                   ),
@@ -274,7 +274,7 @@ class _EchoLensLogoPainter extends CustomPainter {
         isLeft ? AppColors.primaryBlue : AppColors.primaryPurple,
         Colors.white,
         0.2,
-      )!.withOpacity(0.8 - (i * 0.1));
+      )!.withValues(alpha: 0.8 - (i * 0.1));
       canvas.drawLine(
         Offset(x, center.dy - h / 2),
         Offset(x, center.dy + h / 2),

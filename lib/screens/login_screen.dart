@@ -42,8 +42,8 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
   void _navigateTo(Widget screen) {
     Navigator.of(context).push(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => screen,
-        transitionsBuilder: (_, animation, __, child) {
+        pageBuilder: (_, _, _) => screen,
+        transitionsBuilder: (_, animation, _, child) {
           return SlideTransition(
             position: Tween<Offset>(
               begin: const Offset(1.0, 0.0),
@@ -116,7 +116,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -139,7 +139,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
         children: [
           CustomPaint(
             size: const Size(200, 80),
-            painter: _SigninWavePainter(color: AppColors.primaryPurple.withOpacity(0.5)),
+            painter: _SigninWavePainter(color: AppColors.primaryPurple.withValues(alpha: 0.5)),
           ),
           Container(
             width: 70,
@@ -149,7 +149,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
               gradient: AppColors.micGradient,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryBlue.withOpacity(0.4), 
+                  color: AppColors.primaryBlue.withValues(alpha: 0.4), 
                   blurRadius: 20,
                 )
               ],
@@ -204,7 +204,7 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
         borderRadius: BorderRadius.circular(16),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.1),
+            color: Colors.black.withValues(alpha: 0.1),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -296,10 +296,10 @@ class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin
         gradient: const LinearGradient(
           colors: [Color(0xFF1A1A1A), Color(0xFF000000)], 
         ),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.4), 
+            color: Colors.black.withValues(alpha: 0.4), 
             blurRadius: 12, 
             offset: const Offset(0, 4),
           )

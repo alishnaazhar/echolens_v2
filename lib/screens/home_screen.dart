@@ -56,8 +56,12 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     );
 
     // Greet the user with TTS once the Home screen is ready.
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      TTSService().speak('Hello! How can I assist you today?');
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   TTSService().speak('Hello! How can I assist you today?');
+    // });
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      await Future.delayed(const Duration(milliseconds: 500));
+      await TTSService().speak('Hello! How can I assist you today?');
     });
   }
 
@@ -74,8 +78,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   void _navigateTo(Widget screen) {
     Navigator.of(context).push(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => screen,
-        transitionsBuilder: (_, animation, __, child) {
+        pageBuilder: (_, _, _) => screen,
+        transitionsBuilder: (_, animation, _, child) {
           return SlideTransition(
             position:
                 Tween<Offset>(
@@ -189,7 +193,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.primaryBlue.withOpacity(0.4),
+                    color: AppColors.primaryBlue.withValues(alpha: 0.4),
                     blurRadius: 12,
                     spreadRadius: 1,
                   ),
@@ -265,7 +269,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.primaryBlue.withOpacity(0.2),
+                            color: AppColors.primaryBlue.withValues(alpha: 0.2),
                             width: 1,
                           ),
                         ),
@@ -276,7 +280,9 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: AppColors.primaryBlue.withOpacity(0.35),
+                            color: AppColors.primaryBlue.withValues(
+                              alpha: 0.35,
+                            ),
                             width: 1.5,
                           ),
                         ),
@@ -296,12 +302,16 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primaryBlue.withOpacity(0.5),
+                              color: AppColors.primaryBlue.withValues(
+                                alpha: 0.5,
+                              ),
                               blurRadius: 20,
                               spreadRadius: 2,
                             ),
                             BoxShadow(
-                              color: AppColors.primaryPurple.withOpacity(0.3),
+                              color: AppColors.primaryPurple.withValues(
+                                alpha: 0.3,
+                              ),
                               blurRadius: 30,
                               spreadRadius: 5,
                             ),
@@ -421,7 +431,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           color: card.bgColor,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: card.accentColor.withOpacity(0.25),
+            color: card.accentColor.withValues(alpha: 0.25),
             width: 1,
           ),
         ),
@@ -474,15 +484,15 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           decoration: BoxDecoration(
             gradient: LinearGradient(
               colors: [
-                AppColors.primaryBlue.withOpacity(0.25),
-                AppColors.primaryPurple.withOpacity(0.2),
+                AppColors.primaryBlue.withValues(alpha: 0.25),
+                AppColors.primaryPurple.withValues(alpha: 0.2),
               ],
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
             ),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: AppColors.primaryBlue.withOpacity(0.3),
+              color: AppColors.primaryBlue.withValues(alpha: 0.3),
               width: 1,
             ),
           ),
@@ -500,7 +510,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primaryBlue.withOpacity(0.4),
+                      color: AppColors.primaryBlue.withValues(alpha: 0.4),
                       blurRadius: 12,
                     ),
                   ],
@@ -612,8 +622,8 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                           borderRadius: BorderRadius.circular(10),
                           gradient: LinearGradient(
                             colors: [
-                              AppColors.primaryBlue.withOpacity(0.25),
-                              AppColors.primaryPurple.withOpacity(0.15),
+                              AppColors.primaryBlue.withValues(alpha: 0.25),
+                              AppColors.primaryPurple.withValues(alpha: 0.15),
                             ],
                           ),
                         )
@@ -714,7 +724,7 @@ class _HomeSoundWavePainter extends CustomPainter {
 
       final t = i / barCount;
       final color = Color.lerp(color1, color2, t)!;
-      paint.color = color.withOpacity(0.7);
+      paint.color = color.withValues(alpha: 0.7);
 
       canvas.drawLine(
         Offset(x, centerY - barHeight / 2),

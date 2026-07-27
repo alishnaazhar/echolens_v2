@@ -96,7 +96,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> with Ticker
               width: 44,
               height: 44,
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.1),
+                color: Colors.white.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -119,7 +119,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> with Ticker
         children: [
           CustomPaint(
             size: const Size(200, 80),
-            painter: _ResetWavePainter(color: AppColors.primaryPurple.withOpacity(0.5)),
+            painter: _ResetWavePainter(color: AppColors.primaryPurple.withValues(alpha: 0.5)),
           ),
           Container(
             width: 70,
@@ -129,7 +129,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> with Ticker
               gradient: AppColors.micGradient,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primaryBlue.withOpacity(0.4), 
+                  color: AppColors.primaryBlue.withValues(alpha: 0.4), 
                   blurRadius: 20,
                 )
               ],
@@ -169,10 +169,10 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> with Ticker
         gradient: const LinearGradient(
           colors: [Color(0xFF1A1A1A), Color(0xFF000000)], // Sleek dark metallic gradient
         ),
-        border: Border.all(color: Colors.white.withOpacity(0.1)),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.4), 
+            color: Colors.black.withValues(alpha: 0.4), 
             blurRadius: 12, 
             offset: const Offset(0, 4),
           )
