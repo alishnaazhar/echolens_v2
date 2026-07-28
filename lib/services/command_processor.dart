@@ -249,6 +249,13 @@ class CommandProcessor {
       'return',
       'come back',
       'take me back',
+      'peeche jao',
+      'peechay jao',
+      'wapis jao',
+      'wapas jao',
+      'pichli screen par jao',
+      'pichlay page par jao',
+      'mujhe wapis le jao',
     ])) {
       return VoiceCommand.back;
     }
@@ -264,6 +271,13 @@ class CommandProcessor {
       'home screen',
       'home page',
       'take me home',
+      'home kholo',
+      'home open karo',
+      'ghar jao',
+      'ghar wapis jao',
+      'main screen par jao',
+      'home screen par jao',
+      'mujhe home par le jao',
     ])) {
       return VoiceCommand.goHome;
     }
@@ -289,6 +303,18 @@ class CommandProcessor {
       'i want to take a picture',
       'i want to take a photo',
       'i want to capture an image',
+      'camera kholo',
+      'camera khol do',
+      'camera open karo',
+      'camera kholna hai',
+      'tasveer lo',
+      'photo lo',
+      'picture lo',
+      'photo lena hai',
+      'tasveer leni hai',
+      'picture leni hai',
+      'mujhe photo leni hai',
+      'mujhe tasveer leni hai',
     ])) {
       return VoiceCommand.openCamera;
     }
@@ -317,6 +343,20 @@ class CommandProcessor {
       'pick a photo',
       'open gallery',
       'gallery',
+      'upload kholo',
+      'upload open karo',
+      'image upload karo',
+      'image upload karni hai',
+      'photo upload karo',
+      'photo upload karni hai',
+      'picture upload karo',
+      'picture upload karni hai',
+      'gallery kholo',
+      'gallery open karo',
+      'gallery se photo lo',
+      'image select karo',
+      'photo select karo',
+      'picture select karo',
     ])) {
       return VoiceCommand.openUpload;
     }
@@ -335,6 +375,16 @@ class CommandProcessor {
       'read my document',
       'read a document',
       'document reader',
+      'document kholo',
+      'document open karo',
+      'documents kholo',
+      'document read karo',
+      'document parho',
+      'document parhna hai',
+      'mujhe document parhna hai',
+      'file read karo',
+      'file parho',
+      'meri file parho',
     ])) {
       return VoiceCommand.openDocuments;
     }
@@ -351,6 +401,13 @@ class CommandProcessor {
       'change the language',
       'select language',
       'choose language',
+      'language kholo',
+      'language settings kholo',
+      'language change karo',
+      'zaban change karo',
+      'zuban change karo',
+      'zaban badlo',
+      'zuban badlo',
     ])) {
       return VoiceCommand.openLanguage;
     }
@@ -366,6 +423,12 @@ class CommandProcessor {
       'change settings',
       'app settings',
       'application settings',
+      'settings kholo',
+      'settings open karo',
+      'settings mai jao',
+      'settings mein jao',
+      'app settings kholo',
+      'mujhe settings chahiye',
     ])) {
       return VoiceCommand.openSettings;
     }
@@ -384,6 +447,16 @@ class CommandProcessor {
       'my profile',
       'account',
       'open account',
+      'login kholo',
+      'login open karo',
+      'sign in karo',
+      'profile kholo',
+      'profile open karo',
+      'profile dikhao',
+      'meri profile kholo',
+      'account kholo',
+      'account open karo',
+      'mere account mein jao',
     ])) {
       return VoiceCommand.openLogin;
     }
@@ -399,6 +472,16 @@ class CommandProcessor {
       'assistant',
       'talk to ai',
       'ask ai',
+      'ai assistant kholo',
+      'ai assistant open karo',
+      'assistant kholo',
+      'assistant se baat karo',
+      'ai se baat karo',
+      'ai se poochna hai',
+      'ai se sawal karo',
+      'mujhe ai se baat karni hai',
+      'mujhe help chahiye',
+      'meri help karo',
     ])) {
       return VoiceCommand.openAiAssistant;
     }
@@ -406,10 +489,7 @@ class CommandProcessor {
     return VoiceCommand.unknown;
   }
 
-  static bool _containsAny(
-    String text,
-    List<String> keywords,
-  ) {
+  static bool _containsAny(String text, List<String> keywords) {
     for (final keyword in keywords) {
       if (text.contains(keyword)) {
         return true;
