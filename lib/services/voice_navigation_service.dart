@@ -21,8 +21,7 @@ class VoiceNavigationService {
 
   factory VoiceNavigationService() => _instance;
 
-  final VoiceAssistantService _voiceAssistant =
-      VoiceAssistantService();
+  final VoiceAssistantService _voiceAssistant = VoiceAssistantService();
 
   Future<void> startListening(BuildContext context) async {
     await _voiceAssistant.startListening(
@@ -32,10 +31,7 @@ class VoiceNavigationService {
     );
   }
 
-  Future<void> handleCommand(
-    BuildContext context,
-    String speech,
-  ) async {
+  Future<void> handleCommand(BuildContext context, String speech) async {
     final command = CommandProcessor.process(speech);
 
     print('Detected Command: $command');
@@ -74,19 +70,11 @@ class VoiceNavigationService {
         break;
 
       case VoiceCommand.openSettings:
-        await _navigate(
-          context,
-          const SettingsScreen(),
-          'Opening Settings.',
-        );
+        await _navigate(context, const SettingsScreen(), 'Opening Settings.');
         break;
 
       case VoiceCommand.openLogin:
-        await _navigate(
-          context,
-          const LoginScreen(),
-          'Opening Login.',
-        );
+        await _navigate(context, const LoginScreen(), 'Opening Login.');
         break;
 
       case VoiceCommand.openAiAssistant:
@@ -106,13 +94,9 @@ class VoiceNavigationService {
         break;
 
       case VoiceCommand.unknown:
-        await TTSService().speak(
-          'Sorry, I did not understand that command.',
-        );
+        await TTSService().speak('Sorry, I did not understand that command.');
 
-        await Future.delayed(
-          const Duration(milliseconds: 500),
-        );
+        await Future.delayed(const Duration(milliseconds: 500));
 
         if (context.mounted) {
           await startListening(context);
@@ -138,21 +122,20 @@ class VoiceNavigationService {
         pageBuilder: (_, __, ___) => screen,
         transitionsBuilder: (_, animation, __, child) {
           return SlideTransition(
-            position: Tween<Offset>(
-              begin: const Offset(1.0, 0.0),
-              end: Offset.zero,
-            ).animate(
-              CurvedAnimation(
-                parent: animation,
-                curve: Curves.easeOutCubic,
-              ),
-            ),
+            position:
+                Tween<Offset>(
+                  begin: const Offset(1.0, 0.0),
+                  end: Offset.zero,
+                ).animate(
+                  CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeOutCubic,
+                  ),
+                ),
             child: child,
           );
         },
-        transitionDuration: const Duration(
-          milliseconds: 350,
-        ),
+        transitionDuration: const Duration(milliseconds: 350),
       ),
     );
 
@@ -161,8 +144,9 @@ class VoiceNavigationService {
     // if (context.mounted) {
     //   await startListening(context);
     // }
-     if (context.mounted) {
-    await startListening(context);}
+    if (context.mounted) {
+      await startListening(context);
+    }
   }
 
   Future<void> _goBack(BuildContext context) async {
@@ -171,15 +155,11 @@ class VoiceNavigationService {
     if (!context.mounted) return;
 
     if (Navigator.of(context).canPop()) {
-      await TTSService().speak(
-        'Going back.',
-      );
+      await TTSService().speak('Going back.');
 
       Navigator.of(context).pop();
     } else {
-      await TTSService().speak(
-        'You are already on the home screen.',
-      );
+      await TTSService().speak('You are already on the home screen.');
 
       await startListening(context);
     }
@@ -190,13 +170,9 @@ class VoiceNavigationService {
 
     if (!context.mounted) return;
 
-    await TTSService().speak(
-      'Going to Home.',
-    );
+    await TTSService().speak('Going to Home.');
 
-    Navigator.of(context).popUntil(
-      (route) => route.isFirst,
-    );
+    Navigator.of(context).popUntil((route) => route.isFirst);
 
     if (context.mounted) {
       await startListening(context);
