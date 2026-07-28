@@ -15,6 +15,9 @@ dependencies:
 
   # Text To Speech
   flutter_tts: ^4.2.0
+  
+  # Speech To Text
+  speech_to_text: ^7.3.0
 
 dev_dependencies:
   flutter_test:

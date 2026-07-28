@@ -2,6 +2,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../services/tts_service.dart';
+import '../services/voice_assistant_service.dart';
+import '../services/voice_navigation_service.dart';
+import '../services/command_processor.dart';
+import '../services/voice_navigation_mixin.dart';
 import 'image_capture_screen.dart';
 import 'image_upload_screen.dart';
 import 'language_screen.dart';
@@ -17,7 +21,8 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
+class _HomeScreenState extends State<HomeScreen>
+    with TickerProviderStateMixin, VoiceNavigationMixin<HomeScreen> {
   late AnimationController _micPulseController;
   late AnimationController _waveController;
   late AnimationController _entranceController;
@@ -25,8 +30,11 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   late Animation<double> _micPulse;
   late Animation<double> _cardEntrance;
 
+  final VoiceAssistantService _voiceAssistant = VoiceAssistantService();
+  final VoiceNavigationService _voiceNavigation = VoiceNavigationService();
   int _selectedNavIndex = 0;
-
+  bool _homeGreetingFinished = false;
+  
   @override
   void initState() {
     super.initState();
@@ -59,9 +67,29 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     // WidgetsBinding.instance.addPostFrameCallback((_) {
     //   TTSService().speak('Hello! How can I assist you today?');
     // });
+    // WidgetsBinding.instance.addPostFrameCallback((_) async {
+    //   await Future.delayed(const Duration(milliseconds: 500));
+    //   await TTSService().speak('Hello! How can I assist you today?');
+    // });
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       await Future.delayed(const Duration(milliseconds: 500));
+
+      if (!mounted) return;
+
       await TTSService().speak('Hello! How can I assist you today?');
+
+      // if (!mounted) return;
+
+      // await Future.delayed(const Duration(milliseconds: 300));
+
+      // await _voiceNavigation.startListening(context);
+      _homeGreetingFinished = true;
+
+      if (!mounted) return;
+
+      await Future.delayed(const Duration(milliseconds: 300));
+
+      await _voiceNavigation.startListening(context);
     });
   }
 
@@ -102,15 +130,160 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
   // Speaks an announcement, then navigates - used for every actionable
   // element on this screen so EchoLens stays consistent with its
   // accessibility-first purpose.
-  void _announceAndNavigate(String announcement, Widget screen) {
-    TTSService().speak(announcement);
+  // void _announceAndNavigate(String announcement, Widget screen) {
+  //   TTSService().speak(announcement);
+  //   _navigateTo(screen);
+  // }
+  Future<void> _announceAndNavigate(String announcement, Widget screen) async {
+    await TTSService().speak(announcement);
+
+    if (!mounted) return;
+
     _navigateTo(screen);
   }
+
+  // Future<void> _testSpeechRecognizer() async {
+  //   final voiceAssistant = VoiceAssistantService();
+
+  //   await voiceAssistant.startListening(
+  //     onResult: (text) {
+  //       print('HOME SCREEN RECEIVED: $text');
+  //     },
+  //   );
+  // }
 
   void _onMicTap() {
     TTSService().speak('Opening AI Assistant. Listening.');
     _navigateTo(const AiAssistantScreen());
+    //   _testSpeechRecognizer();
   }
+  // Future<void> _onMicTap() async {
+  //   await TTSService().speak('Listening. How can I help you?');
+
+  //   await _voiceAssistant.startListening(onResult: _handleVoiceCommand);
+  // }
+
+  // Future<void> _handleVoiceCommand(String speech) async {
+  //   print('User Said: $speech');
+
+  //   final command = CommandProcessor.process(speech);
+
+  //   print('Detected Command: $command');
+
+  //   switch (command) {
+  //     case VoiceCommand.openCamera:
+  //       await _openCamera();
+  //       break;
+
+  //     case VoiceCommand.openUpload:
+  //       await _openUpload();
+  //       break;
+
+  //     case VoiceCommand.openDocuments:
+  //       await _openDocuments();
+  //       break;
+
+  //     case VoiceCommand.openLanguage:
+  //       await _openLanguage();
+  //       break;
+
+  //     case VoiceCommand.openSettings:
+  //       await _openSettings();
+  //       break;
+
+  //     case VoiceCommand.openLogin:
+  //       await _openLogin();
+  //       break;
+
+  //     case VoiceCommand.openAiAssistant:
+  //       await _openAiAssistant();
+  //       break;
+
+  //     case VoiceCommand.back:
+  //       await _goBack();
+  //       break;
+
+  //     case VoiceCommand.goHome:
+  //       await _goHome();
+  //       break;
+
+  //     case VoiceCommand.unknown:
+  //       await TTSService().speak('Sorry, I did not understand that command.');
+  //       break;
+  //   }
+  // }
+
+  // Future<void> _openCamera() async {
+  //   await TTSService().speak('Opening Image Capture.');
+
+  //   if (!mounted) return;
+
+  //   _navigateTo(const ImageCaptureScreen());
+  // }
+
+  // Future<void> _openUpload() async {
+  //   await TTSService().speak('Opening Image Upload.');
+
+  //   if (!mounted) return;
+
+  //   _navigateTo(const ImageUploadScreen());
+  // }
+
+  // Future<void> _openDocuments() async {
+  //   await TTSService().speak('Opening Read Documents.');
+
+  //   if (!mounted) return;
+
+  //   _navigateTo(const ReadDocumentScreen());
+  // }
+
+  // Future<void> _openLanguage() async {
+  //   await TTSService().speak('Opening Language Settings.');
+
+  //   if (!mounted) return;
+
+  //   _navigateTo(const LanguageScreen());
+  // }
+
+  // Future<void> _openSettings() async {
+  //   await TTSService().speak('Opening Settings.');
+
+  //   if (!mounted) return;
+
+  //   _navigateTo(const SettingsScreen());
+  // }
+
+  // Future<void> _openLogin() async {
+  //   await TTSService().speak('Opening Login.');
+
+  //   if (!mounted) return;
+
+  //   _navigateTo(const LoginScreen());
+  // }
+
+  // Future<void> _openAiAssistant() async {
+  //   await TTSService().speak('Opening AI Assistant.');
+
+  //   if (!mounted) return;
+
+  //   _navigateTo(const AiAssistantScreen());
+  // }
+
+  // Future<void> _goBack() async {
+  //   await TTSService().speak('Going back.');
+
+  //   if (!mounted) return;
+
+  //   Navigator.of(context).pop();
+  // }
+
+  // Future<void> _goHome() async {
+  //   await TTSService().speak('Going to Home.');
+
+  //   if (!mounted) return;
+
+  //   Navigator.of(context).popUntil((route) => route.isFirst);
+  // }
 
   @override
   Widget build(BuildContext context) {

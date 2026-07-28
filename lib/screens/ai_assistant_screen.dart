@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../services/voice_navigation_mixin.dart';
 import '../services/tts_service.dart';
 import 'settings_screen.dart';
 import 'read_document_screen.dart';
@@ -13,7 +14,7 @@ class AiAssistantScreen extends StatefulWidget {
 }
 
 class _AiAssistantScreenState extends State<AiAssistantScreen>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, VoiceNavigationMixin<AiAssistantScreen> {
   late AnimationController _waveController;
   late AnimationController _pulseController;
 

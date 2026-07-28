@@ -1,6 +1,7 @@
 import 'package:echolens/services/tts_service.dart';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../services/voice_navigation_mixin.dart';
 import 'settings_screen.dart'; // Added Import
 import 'read_document_screen.dart'; // Added Import
 
@@ -12,7 +13,7 @@ class LanguageScreen extends StatefulWidget {
 }
 
 class _LanguageScreenState extends State<LanguageScreen>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, VoiceNavigationMixin<LanguageScreen> {
   late AnimationController _entranceController;
   late Animation<double> _entrance;
 

@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../services/voice_navigation_mixin.dart';
 import 'signup_screen.dart'; // Ensure these files exist
 import 'forgot_password_screen.dart'; 
 
@@ -11,7 +12,7 @@ class LoginScreen extends StatefulWidget {
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
-class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin {
+class _LoginScreenState extends State<LoginScreen> with TickerProviderStateMixin, VoiceNavigationMixin<LoginScreen> {
   late AnimationController _entranceController;
   late Animation<double> _entrance;
   

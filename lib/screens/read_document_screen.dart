@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import '../services/voice_navigation_mixin.dart';
 import 'settings_screen.dart'; // Added Import
 
 class ReadDocumentScreen extends StatefulWidget {
@@ -10,7 +11,7 @@ class ReadDocumentScreen extends StatefulWidget {
 }
 
 class _ReadDocumentScreenState extends State<ReadDocumentScreen>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, VoiceNavigationMixin<ReadDocumentScreen> {
   late AnimationController _entranceController;
   late Animation<double> _entrance;
 

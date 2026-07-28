@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../services/tts_service.dart';
+import '../services/voice_navigation_mixin.dart';
 import 'settings_screen.dart'; // Added Import
 import 'read_document_screen.dart'; // Added Import
 
@@ -12,7 +13,7 @@ class ImageCaptureScreen extends StatefulWidget {
 }
 
 class _ImageCaptureScreenState extends State<ImageCaptureScreen>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, VoiceNavigationMixin<ImageCaptureScreen> {
   late AnimationController _bracketPulseController;
   late AnimationController _scanController;
   late AnimationController _captureButtonController;
